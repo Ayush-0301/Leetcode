@@ -1,20 +1,39 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        List<Integer> ans = new LinkedList<>();
         int n = nums.length;
-
-        for (int i = 0; i < n; i++) {
-            int count = 0;
-            for (int j = 0; j < n; j++) {
-                if (nums[j] == nums[i]) {
-                    count++;
-                }
+        int ele1 = 0 , ele2= 0;
+        int cnt1 = 0, cnt2 = 0;
+        for(int num : nums){
+            if(num == ele1){
+                cnt1++;
             }
-            if (count > n / 3 && !ans.contains(nums[i])) {
-                ans.add(nums[i]);
+            else if(num == ele2){
+                cnt2++;
+
+            }
+            else if(cnt1 ==0){
+                ele1 = num ;
+                cnt1 = 1;
+            }
+            else if(cnt2 == 0){
+                ele2 = num;
+                cnt2 = 1;
+            }
+            else{
+                cnt1--;
+                cnt2--;
             }
         }
-
-        return ans;
+        cnt1 = 0; cnt2 = 0;
+        for(int num:nums){
+            if(num== ele1){
+                cnt1++;
+            }
+            else if(num == ele2) cnt2++;
+        }
+     List<Integer> ans = new ArrayList<>();
+     if(cnt1 > n/3 ) ans.add(ele1);
+      if(cnt2 > n/3 ) ans.add(ele2);
+      return ans;
     }
 }
